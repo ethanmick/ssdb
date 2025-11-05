@@ -30,3 +30,10 @@ go.work.sum
 # Editor/IDE
 # .idea/
 # .vscode/
+
+# SSDB specific
+/ssdb
+ssdb.yaml
+ssdb.yml
+backups/
+*.sql.gz
