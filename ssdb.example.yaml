@@ -1,0 +1,31 @@
+# SSDB Configuration Example
+# Copy this file to ssdb.yaml and customize for your environment
+
+# Database configuration
+database:
+  host: localhost
+  port: 5432
+  username: postgres
+  # Password can be provided here or via SSDB_DATABASE_PASSWORD environment variable
+  # password: your_password_here
+  database: myapp_production
+  ssl_mode: disable  # Options: disable, require, verify-ca, verify-full
+
+# Storage destinations (you can configure multiple)
+storage:
+  # Local filesystem storage
+  - type: local
+    config:
+      path: /var/backups/postgres
+
+  # S3-compatible storage (uncomment to enable)
+  # - type: s3
+  #   config:
+  #     endpoint: ""  # Leave empty for AWS S3, or provide custom endpoint (e.g., minio)
+  #     region: us-east-1
+  #     bucket: my-database-backups
+  #     # Credentials can be provided here or via AWS standard env vars/config
+  #     access_key_id: YOUR_ACCESS_KEY
+  #     secret_access_key: YOUR_SECRET_KEY
+  #     prefix: backups/postgres  # Optional: prefix for backup files in bucket
+  #     use_ssl: true
